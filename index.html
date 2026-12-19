@@ -721,6 +721,19 @@ function getTodayPrayersRaw() {
       {name:"מעריב ב'",time:"22:00",sub:""}
     ];
   }
+  // תענית עשרה בטבת (20 דצמבר 2026)
+  var isAsaraBTevet=(todayKey()===20261220);
+  if(isAsaraBTevet){
+    return [
+      {name:"שחרית א'",time:"6:05",sub:""},
+      {name:"שחרית ב'",time:"7:00",sub:""},
+      {name:"שחרית ג'",time:"8:30",sub:""},
+      {name:"מנחה גדולה",time:"13:20",sub:""},
+      {name:"מנחה קטנה",time:"16:10",sub:""},
+      {name:"מעריב א'",time:"17:00",sub:""},
+      {name:"מעריב ב'",time:"22:00",sub:""}
+    ];
+  }
   // עשרת ימי תשובה (15-18 ספטמבר)
   var isAseretYamim=(todayKey()>=20260915 && todayKey()<=20260918);
   if(isAseretYamim){
@@ -818,12 +831,13 @@ function renderToday() {
   var isTBA=(todayKey()===20260723);
   var isHolLbl=(p.p==="ראש השנה"||p.p==="יום כיפור"||p.p==="סוכות"||p.p==="שמיני עצרת"||p.p==="הושענה רבה ושמחת תורה"||p.p==="פסח"||p.p==="שבועות");
   var isTsomGed=(todayKey()===20260914);
+  var isAsaraBT=(todayKey()===20261220);
   var isErevYKLbl=(todayKey()===20260920);
   var isYKLbl=(todayKey()===20260921);
   var isErevSukkotLbl=(todayKey()===20260925);
   var isCholHamoedSukkotLbl=(todayKey()>=20260927 && todayKey()<=20261001);
   var isHoshanaRabbaLbl=(todayKey()===20261002);
-  label+= isYKLbl ? " — יום הכיפורים" : isErevYKLbl ? " — ערב יום הכיפורים" : isErevSukkotLbl ? " — ערב סוכות" : isCholHamoedSukkotLbl ? " — חול המועד סוכות" : isHoshanaRabbaLbl ? " — הושענא רבא" : isTBA ? " — תשעה באב" : isErevTBA ? " — ערב תשעה באב" : isTsomTmz ? " — צום י״ז בתמוז" : isTsomGed ? " — צום גדליה" : isErevRCAv ? " — ערב ראש חודש אב" : isRC ? (todayKey()===20260715 ? " — ראש חודש אב" : (todayKey()===20260813||todayKey()===20260814) ? " — ראש חודש אלול" : (todayKey()===20261011||todayKey()===20261012) ? " — ראש חודש חשוון" : (todayKey()===20261110||todayKey()===20261111) ? " — ראש חודש כסלו" : " — ראש חודש סיון") : isHolLbl ? " — "+p.p : " — פרשת "+p.p;
+  label+= isYKLbl ? " — יום הכיפורים" : isErevYKLbl ? " — ערב יום הכיפורים" : isErevSukkotLbl ? " — ערב סוכות" : isCholHamoedSukkotLbl ? " — חול המועד סוכות" : isHoshanaRabbaLbl ? " — הושענא רבא" : isTBA ? " — תשעה באב" : isErevTBA ? " — ערב תשעה באב" : isTsomTmz ? " — צום י״ז בתמוז" : isTsomGed ? " — צום גדליה" : isAsaraBT ? " — תענית עשרה בטבת" : isErevRCAv ? " — ערב ראש חודש אב" : isRC ? (todayKey()===20260715 ? " — ראש חודש אב" : (todayKey()===20260813||todayKey()===20260814) ? " — ראש חודש אלול" : (todayKey()===20261011||todayKey()===20261012) ? " — ראש חודש חשוון" : (todayKey()===20261110||todayKey()===20261111) ? " — ראש חודש כסלו" : " — ראש חודש סיון") : isHolLbl ? " — "+p.p : " — פרשת "+p.p;
   document.getElementById('todayLbl').textContent=label;
 
   var content=document.getElementById('todayContent');
@@ -834,6 +848,7 @@ function renderToday() {
   var isTishaBAVTomorrow=(tomorrowKey===20260723);
   var isErevRHTomorrow=(tomorrowKey===20260911);
   var isTsomGedalyahTomorrow=(tomorrowKey===20260914);
+  var isAsaraBTevetTomorrow=(tomorrowKey===20261220);
   var isErevYKTomorrow=(tomorrowKey===20260920);
   var isYKTomorrow=(tomorrowKey===20260921);
   var isCholHamoedSukkotTomorrow=(tomorrowKey>=20260927 && tomorrowKey<=20261001);
@@ -898,6 +913,16 @@ function renderToday() {
       +'<div class="pc"><div class="pname">מעריב א\'</div><div class="ptime">19:07</div><div class="psub"></div></div>'
       +'<div class="pc"><div class="pname">מעריב ב\'</div><div class="ptime">22:00</div><div class="psub"></div></div>'
       +'</div>';
+  } else if(isAsaraBTevetTomorrow){
+    shacharitTomorrow='<div class="pgrid">'
+      +'<div class="pc"><div class="pname">שחרית א\'</div><div class="ptime">6:05</div><div class="psub"></div></div>'
+      +'<div class="pc"><div class="pname">שחרית ב\'</div><div class="ptime">7:00</div><div class="psub"></div></div>'
+      +'<div class="pc"><div class="pname">שחרית ג\'</div><div class="ptime">8:30</div><div class="psub"></div></div>'
+      +'<div class="pc"><div class="pname">מנחה גדולה</div><div class="ptime">13:20</div><div class="psub"></div></div>'
+      +'<div class="pc"><div class="pname">מנחה קטנה</div><div class="ptime">16:10</div><div class="psub"></div></div>'
+      +'<div class="pc"><div class="pname">מעריב א\'</div><div class="ptime">17:00</div><div class="psub"></div></div>'
+      +'<div class="pc"><div class="pname">מעריב ב\'</div><div class="ptime">22:00</div><div class="psub"></div></div>'
+      +'</div>';
   } else if(isTishaBAVTomorrow){
     shacharitTomorrow='<div class="pgrid">'
       +'<div class="pc"><div class="pname">שחרית — קינות</div><div class="ptime">9:00</div><div class="psub">ברכו 9:10</div></div>'
@@ -918,7 +943,7 @@ function renderToday() {
   }
   if(isMotzei()){
     var isHolTmr=(p.p==="ראש השנה"||p.p==="יום כיפור"||p.p==="סוכות"||p.p==="שמיני עצרת"||p.p==="הושענה רבה ושמחת תורה"||p.p==="פסח"||p.p==="שבועות");
-    var tmrName=isErevYKTomorrow?'ערב יום הכיפורים':isYKTomorrow?'יום הכיפורים':isCholHamoedSukkotTomorrow?'חול המועד סוכות':null;
+    var tmrName=isAsaraBTevetTomorrow?'תענית עשרה בטבת':isErevYKTomorrow?'ערב יום הכיפורים':isYKTomorrow?'יום הכיפורים':isCholHamoedSukkotTomorrow?'חול המועד סוכות':null;
     content.innerHTML='<div class="tomorrow-box"><div class="tb-label">מוצאי שבת — תפילות שחרית מחר</div>'+(tmrName?'<div class="tb-name">'+tmrName+'</div>':isHolTmr?'<div class="tb-name">'+p.p+'</div>':'<div class="tb-name">פרשת '+p.p+'</div>')+'</div>'+shacharitTomorrow;
     return;
   }
@@ -930,7 +955,7 @@ function renderToday() {
   }
   // If all prayers done - show tomorrow shacharit
   if(!nf){
-    var tmrwTitle=isTishaBAVTomorrow?'תפילות מחר — תשעה באב':isErevRHTomorrow?'תפילות מחר — ערב ראש השנה':isTsomGedalyahTomorrow?'תפילות מחר — צום גדליה':isErevYKTomorrow?'תפילות מחר — ערב יום הכיפורים':isYKTomorrow?'תפילות מחר — יום הכיפורים':isCholHamoedSukkotTomorrow?'תפילות מחר — חול המועד סוכות':'שחרית מחר';
+    var tmrwTitle=isTishaBAVTomorrow?'תפילות מחר — תשעה באב':isErevRHTomorrow?'תפילות מחר — ערב ראש השנה':isTsomGedalyahTomorrow?'תפילות מחר — צום גדליה':isAsaraBTevetTomorrow?'תפילות מחר — תענית עשרה בטבת':isErevYKTomorrow?'תפילות מחר — ערב יום הכיפורים':isYKTomorrow?'תפילות מחר — יום הכיפורים':isCholHamoedSukkotTomorrow?'תפילות מחר — חול המועד סוכות':'שחרית מחר';
     content.innerHTML=html+'</div><div style="margin-top:.8rem;"><div class="sec-title" style="margin-top:0;">'+tmrwTitle+'</div>'+shacharitTomorrow+'</div>';
   } else {
     content.innerHTML=html+'</div>';
@@ -942,6 +967,13 @@ function updateNext() {
     var rcTomorrow=(tomorrowKey()===20260615||tomorrowKey()===20260616);
     var rcTomorrowCheshvan=(tomorrowKey()===20261011||tomorrowKey()===20261012);
     var rcTomorrowKislev=(tomorrowKey()===20261110||tomorrowKey()===20261111);
+    var asaraBTNext=(tomorrowKey()===20261220);
+    if(asaraBTNext){
+      document.getElementById('nName').textContent="שחרית א' — תענית עשרה בטבת";
+      document.getElementById('nTime').textContent="6:05";
+      document.getElementById('nCD').textContent="";
+      return;
+    }
     document.getElementById('nName').textContent=rcTomorrowKislev?"שחרית א' — ראש חודש כסלו":rcTomorrowCheshvan?"שחרית א' — ראש חודש חשוון":rcTomorrow?"שחרית א' — ראש חודש סיון":"שחרית א' מחר";
     document.getElementById('nTime').textContent=(rcTomorrow||rcTomorrowCheshvan||rcTomorrowKislev)?"6:05":"6:15";
     document.getElementById('nCD').textContent=(rcTomorrow||rcTomorrowCheshvan||rcTomorrowKislev)?"ברכו 6:15":"ברכו 6:25";
