@@ -725,9 +725,9 @@ function getTodayPrayersRaw() {
   var isAsaraBTevet=(todayKey()===20261220);
   if(isAsaraBTevet){
     return [
-      {name:"שחרית א'",time:"6:05",sub:""},
-      {name:"שחרית ב'",time:"7:00",sub:""},
-      {name:"שחרית ג'",time:"8:30",sub:""},
+      {name:"שחרית א'",time:"6:05",sub:"ברכו 6:15"},
+      {name:"שחרית ב'",time:"7:00",sub:"ברכו 7:15"},
+      {name:"שחרית ג'",time:"8:30",sub:"ברכו 8:45"},
       {name:"מנחה גדולה",time:"13:20",sub:""},
       {name:"מנחה קטנה",time:"16:10",sub:""},
       {name:"מעריב א'",time:"17:00",sub:""},
@@ -915,9 +915,9 @@ function renderToday() {
       +'</div>';
   } else if(isAsaraBTevetTomorrow){
     shacharitTomorrow='<div class="pgrid">'
-      +'<div class="pc"><div class="pname">שחרית א\'</div><div class="ptime">6:05</div><div class="psub"></div></div>'
-      +'<div class="pc"><div class="pname">שחרית ב\'</div><div class="ptime">7:00</div><div class="psub"></div></div>'
-      +'<div class="pc"><div class="pname">שחרית ג\'</div><div class="ptime">8:30</div><div class="psub"></div></div>'
+      +'<div class="pc"><div class="pname">שחרית א\'</div><div class="ptime">6:05</div><div class="psub">ברכו 6:15</div></div>'
+      +'<div class="pc"><div class="pname">שחרית ב\'</div><div class="ptime">7:00</div><div class="psub">ברכו 7:15</div></div>'
+      +'<div class="pc"><div class="pname">שחרית ג\'</div><div class="ptime">8:30</div><div class="psub">ברכו 8:45</div></div>'
       +'<div class="pc"><div class="pname">מנחה גדולה</div><div class="ptime">13:20</div><div class="psub"></div></div>'
       +'<div class="pc"><div class="pname">מנחה קטנה</div><div class="ptime">16:10</div><div class="psub"></div></div>'
       +'<div class="pc"><div class="pname">מעריב א\'</div><div class="ptime">17:00</div><div class="psub"></div></div>'
@@ -971,7 +971,7 @@ function updateNext() {
     if(asaraBTNext){
       document.getElementById('nName').textContent="שחרית א' — תענית עשרה בטבת";
       document.getElementById('nTime').textContent="6:05";
-      document.getElementById('nCD').textContent="";
+      document.getElementById('nCD').textContent="ברכו 6:15";
       return;
     }
     document.getElementById('nName').textContent=rcTomorrowKislev?"שחרית א' — ראש חודש כסלו":rcTomorrowCheshvan?"שחרית א' — ראש חודש חשוון":rcTomorrow?"שחרית א' — ראש חודש סיון":"שחרית א' מחר";
